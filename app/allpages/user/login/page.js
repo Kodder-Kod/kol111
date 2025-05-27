@@ -106,7 +106,7 @@ const LogIn = () => {
 
             useUserID.setState({ userID: id });
             useUserEmail.setState({ userEmail: emailUser });
-            useUserPhone.setState({ userRole: phoneUser })
+            useUserPhone.setState({ userPhone: phoneUser })
             useUserName.setState({ userName: nameUser })
 
         }

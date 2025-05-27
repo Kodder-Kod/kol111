@@ -1,11 +1,11 @@
 "use client"
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ref, push, update } from 'firebase/database';
 import { MdEmail } from "react-icons/md"
 import { db, } from "../../../config";
 import { FaUser, FaTerminal, FaClock, FaBox, FaList, FaFile, FaEject, FaProductHunt, FaBoxOpen, FaExpand, FaFolder, FaTags } from "react-icons/fa";
 import { useUserCategories } from "@/app/componets/zustand/categories";
-import { useUserID } from "@/app/componets/zustand/profile";
+import { useUserEmail, useUserID, useUserName, useUserPhone } from "@/app/componets/zustand/profile";
 import { useUserItems, useUserItemsData } from "@/app/componets/zustand/items";
 import { useUserEmployee } from "@/app/componets/zustand/employees";
 import itemsdata from "@/app/data/items";
@@ -26,6 +26,11 @@ const Dashboard = () => {
   const Id = useUserID((state) => state.userID)
   const categories = useUserCategories((state) => state.userCategories)
   const items = useUserItems((state) => state.userItems)
+
+  const bizName = useUserName((state) => state.userName)
+
+  const bizEmail = useUserEmail((state) => state.userEmail)
+  const bizPhone = useUserPhone((state) => state.userPhone)
 
   const employees = useUserEmployee((state) => state.userEmployee)
 
@@ -69,9 +74,6 @@ const Dashboard = () => {
   const sendModalFun = () => {
     setSelectEmployee("")
     setTicketName('')
-    setSelectedDate('')
-    setSelectedTime('')
-    setSelectedTill('')
     setSendModal(false);
   }
 
@@ -85,7 +87,7 @@ const Dashboard = () => {
 
 
   const receiptDetailsModalFun = () => {
-    setReceiptName('')
+    set('')
 
 
     setreceiptDetailsModal(false);
@@ -94,8 +96,34 @@ const Dashboard = () => {
   /////receipt details modal 
   const [receiptName, setReceiptName] = useState('');
   const [selectedDate, setSelectedDate] = useState("");
-  const [selectedTime, setSelectedTime] = useState(""); // initialize like this
-  const [selectedTill, setSelectedTill] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+
+  const [receiptNumber, setReceiptNumber] = useState("")
+
+  useEffect(() => {
+    const now = new Date();
+
+    const formattedDate = now.toLocaleDateString('en-KE', {
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit',
+    });
+
+    const formattedTime = now.toLocaleTimeString('en-KE', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+
+    const receiptNumber1 = 'MRCS' + Math.floor(100000 + Math.random() * 900000); // Example generator
+
+    setReceiptNumber(receiptNumber1)
+    setSelectedDate(formattedDate);
+    setSelectedTime(formattedTime);
+  }, []);
+
+
+
 
   const receiptDetailsClose = () => {
     setReceiptModal(true);
@@ -253,12 +281,8 @@ const Dashboard = () => {
 
 
   const generateRandomHex = () => {
-    const chars = '0123456789ABCDEF';
-    let hex = '';
-    for (let i = 0; i < 6; i++) {
-      hex += chars[Math.floor(Math.random() * chars.length)];
-    }
-    return hex;
+    const receiptNumber1 = 'MRCS' + Math.floor(100000 + Math.random() * 900000);
+    return receiptNumber1;
   };
 
 
@@ -279,18 +303,16 @@ const Dashboard = () => {
           try {
             const hexTicket = generateRandomHex();
 
+
             const dbRef = ref(db, `web/pos/${Id}/cart/`);
 
             const newbranchRef = push(dbRef, {
 
               EmployeeID: selectEmployee,
-              Name: hexTicket,
+              CashSale: hexTicket,
               Cart: cart,
               Total: total,
               Date: Date.now(),
-              ReceiptDate: selectedDate,
-              ReceiptTime: selectedTime,
-              ReceiptTill: selectedTill,
 
             });
             const newCreditKey = newbranchRef.key;
@@ -441,6 +463,7 @@ const Dashboard = () => {
   });
 
   const format = (val) => val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 
 
 
@@ -778,43 +801,6 @@ const Dashboard = () => {
                     </option>
                   ))}
               </select>
-
-            </div>
-
-            <div className="relative my-2">
-              <input
-                type="number"
-                placeholder="Select_Till"
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] pl-12 shadow-md"
-                style={{ color: "#000000" }}
-                value={selectedTill}
-                onChange={(e) => setSelectedTill(e.target.value)}
-              />
-              <FaCashRegister className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
-            </div>
-
-            {/* DATE PICKER BOX */}
-            <div className="relative my-2">
-              <input
-                type="date"
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] shadow-md"
-                style={{ color: "#000000" }}
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-              />
-            </div>
-
-            {/* TIME PICKER BOX */}
-            <div className="relative my-2">
-              <input
-                type="time"
-                step="1" // 👈 This enables hours:minutes:seconds
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] shadow-md"
-                style={{ color: "#000000" }}
-                value={selectedTime}
-                onChange={(e) => setSelectedTime(e.target.value)}
-              />
-
             </div>
 
             <div className="flex flex-row justify-evenly">
@@ -854,17 +840,22 @@ const Dashboard = () => {
           >
             <div className="text-center text-2xl font-bold">
               <p className="text-lg font-extrabold tracking-tight uppercase font-sans">
-                DASHAMA WHOLESALERS
+                {bizName}
               </p>
-              <p className="font-semibold text-xs">P.O.BOX: 207, MARAGOLI-KENYA.</p>
-              <p className="font-semibold text-xs">TEL: 0723-679389</p>
-              <p className="font-semibold text-xs">VAT #: A002691181T | PIN  #: A002691181T</p>
+              <p className="font-semibold text-xs">Email : {bizEmail}</p>
+              <p className="font-semibold text-xs">TEL :{bizPhone}</p>
+              {/**
+               *  <p className="font-semibold text-xs">VAT #: A002691181T | PIN  #: A002691181T</p>
+               */}
+
             </div>
 
-            {/* Paybill Section with background */}
-            <div className="print-bg bg-black text-white text-4xl py-1 text-center font-bold">
+            {/* Paybill Section with background 
+             <div className="print-bg bg-black text-white text-4xl py-1 text-center font-bold">
               PAYBILL: 157424
             </div>
+            */}
+
 
             <div className="border-t border-dotted border-black/20 mt-1"></div>
 
@@ -874,12 +865,12 @@ const Dashboard = () => {
             <div className="border-t border-dotted border-black/20"></div>
             <div className="flex justify-between mb-2 font-bold">
               <div>
-                <p className="text-sm  ">Till No: {selectedTill}</p>
+                {/**<p className="text-sm  ">Till No: {selectedTill}</p> */}
                 <p className="text-sm ">M/S: {selectEmployee}</p>
                 <p className="text-sm ">PIN:</p>
               </div>
               <div>
-                <p className="text-sm">Cash Sale #: MRCS644162</p>
+                <p className="text-sm">Cash Sale #: {receiptNumber}</p>
               </div>
 
             </div>
@@ -996,7 +987,7 @@ const Dashboard = () => {
               <p className="font-semibold">PRICES INCLUSIVE OF VAT WHERE APPLICABLE</p>
               <div className="border-t border-dotted border-black/20"></div>
               <div className="border-t border-dotted border-black/20"></div>
-              <p className="font-bold">YOU WERE SERVED BY : TILL {selectedTill}</p>
+              <p className="font-bold">YOU WERE SERVED BY : TILL {selectEmployee}</p>
               <div className="border-t border-dotted border-black/20"></div>
               <div className="border-t border-dotted border-black/20"></div>
               <div className="text-xm text-center font-bold">
@@ -1097,41 +1088,6 @@ const Dashboard = () => {
 
 
 
-            <div className="relative my-2">
-              <input
-                type="number"
-                placeholder="Select_Till"
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] pl-12 shadow-md"
-                style={{ color: "#000000" }}
-                value={selectedTill}
-                onChange={(e) => setSelectedTill(e.target.value)}
-              />
-              <FaCashRegister className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black text-xl" />
-            </div>
-
-            {/* DATE PICKER BOX */}
-            <div className="relative my-2">
-              <input
-                type="date"
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] shadow-md"
-                style={{ color: "#000000" }}
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-              />
-            </div>
-
-            {/* TIME PICKER BOX */}
-            <div className="relative my-2">
-              <input
-                type="time"
-                step="1" // 👈 This enables hours:minutes:seconds
-                className="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#303133] shadow-md"
-                style={{ color: "#000000" }}
-                value={selectedTime}
-                onChange={(e) => setSelectedTime(e.target.value)}
-              />
-
-            </div>
 
             <div className=" flex flex-row justify-evenly">
               <button

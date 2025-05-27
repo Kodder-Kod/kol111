@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, } from 'react';
 import { db, } from "../../../../config";
 import { ref, push } from 'firebase/database';
 import { createUserWithEmailAndPassword, sendEmailVerification, getAuth } from 'firebase/auth';
@@ -65,7 +65,7 @@ const Register = () => {
             try {    // Send email verification
               await sendEmailVerification(user, {
                 handleCodeInApp: true,
-                url: "https://chisendwebsite.firebaseapp.com",
+                url: "https://chisend-web.firebaseapp.com",
               });
               console.log("send verification imetii ")
 
@@ -90,7 +90,7 @@ const Register = () => {
 
 
             useUserID.setState({ userID: newAdminKey })
-            useUserPhone.setState({ userRole: adminPhone })
+            useUserPhone.setState({ userPhone: adminPhone })
             useUserName.setState({ userName: adminName })
             useUserEmail.setState({ userEmail: adminEmail })
 

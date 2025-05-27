@@ -13,7 +13,10 @@ import { TiTick } from "react-icons/ti";
 import { QRCodeSVG } from 'qrcode.react';
 import { TbXboxX } from "react-icons/tb";
 import { useUserCart, useUserCartData, useUserCartTotal } from "@/app/componets/zustand/cart";
-import { FaCashRegister } from "react-icons/fa";    
+import { FaCashRegister } from "react-icons/fa";
+import { useUserEmail, useUserName, useUserPhone } from "@/app/componets/zustand/profile";
+
+
 
 const Ticket = () => {
 
@@ -21,6 +24,12 @@ const Ticket = () => {
     // Zustand
     const Id = useUserID((state) => state.userID)
     const employees = useUserEmployee((state) => state.userEmployee)
+
+
+    const bizName = useUserName((state) => state.userName)
+
+    const bizEmail = useUserEmail((state) => state.userEmail)
+    const bizPhone = useUserPhone((state) => state.userPhone)
 
     //  const items = useUserTicketData((state) => state.useTicketData)
     const items = useUserCartData((state) => state.userCartData)
@@ -36,9 +45,13 @@ const Ticket = () => {
     const [cart, setCart] = useState([]);
 
     const [selectedCashier, setSelectedCashier] = useState("");
-    const [selectedDate, setSelectedDate] = useState("");
-    const [selectedTime, setSelectedTime] = useState(""); // initialize like this
-    const [selectedTill, setSelectedTill] = useState("");
+
+
+
+
+
+
+
 
     //// Filter tickets for the selected employee 
     const handleEmployeeClick = (employeeName) => {
@@ -68,13 +81,32 @@ const Ticket = () => {
 
     };
 
-    const handleTicketClick = (cartItems, cashier, date, time, till) => {
-        setCart(cartItems);
-        setSelectedCashier(cashier)
-        setSelectedDate(date)
-        setSelectedTill(till)
-        setSelectedTime(time)
-    };
+    const [receiptNumber, setReceiptNumber] = useState("")
+
+    const [selectedDate, setSelectedDate] = useState("");
+    const [selectedTime, setSelectedTime] = useState("");
+
+   const handleTicketClick = (cartItems, cashier, cashSale, date) => {
+    setCart(cartItems);
+    setSelectedCashier(cashier);
+    setReceiptNumber(cashSale);
+
+    const jsDate = new Date(date); // Convert timestamp to JS Date
+
+    // Extract date: dd/mm/yyyy
+    const day = String(jsDate.getDate()).padStart(2, "0");
+    const month = String(jsDate.getMonth() + 1).padStart(2, "0"); // Months are zero-based
+    const year = jsDate.getFullYear();
+    const dateOnly = `${day}/${month}/${year}`;
+
+    // Extract time: hh:mm:ss
+    const timeOnly = jsDate.toTimeString().split(" ")[0];
+
+    setSelectedDate(dateOnly); // dd/mm/yyyy
+    setSelectedTime(timeOnly); // hh:mm:ss
+};
+
+
 
 
     /// Maintain the total function
@@ -107,9 +139,7 @@ const Ticket = () => {
     const sendModalFun = () => {
         setSelectEmployee("")
         setSelectedCashier('')
-        setSelectedDate('')
-        setSelectedTill('')
-        setSelectedTime('')
+
         setSendModal(false);
     }
 
@@ -262,6 +292,7 @@ const Ticket = () => {
 
 
 
+
     return (
 
         <div className={`min-h-screen flex flex-col 
@@ -337,14 +368,14 @@ const Ticket = () => {
                                     key={index}
                                     style={{ borderRadius: 5 }}
 
-                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.ReceiptDate, ticket.ReceiptTime, ticket.ReceiptTill)}
+                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.CashSale,ticket.Date)}
                                     className={`w-400 flex flex-row justify-between text-center p-2 rounded 
                                 ${theme === "Dark"
                                             ? "  border border-blue-800  "
                                             : "bg-white hover:bg-blue-200 "
                                         }`}
                                 >
-                                    <p className=" text-sm">{ticket.Name}</p>
+                                    <p className=" text-sm">{ticket.CashSale}</p>
 
                                     <div className="flex flex-row justify-around ">
                                         <a
@@ -525,50 +556,59 @@ const Ticket = () => {
                 </div>
             )}
 
+
             {receiptModal && (
                 <div className="w-full flex items-center justify-center bg-black bg-opacity-10 overflow-y-auto">
 
                     <div
                         className={`p-4  shadow w-[380px] font-sans text-sm  print-area receipt-container
-        ${theme === "Dark" ? "bg-white text-black" : "bg-white text-black"}
-      `}
+                 ${theme === "Dark" ? "bg-white text-black" : "bg-white text-black"}
+               `}
                     >
-                        <div className="text-center text-2xl font-bold">
-                            <p className="text-lg font-extrabold tracking-tight uppercase font-sans">
-                                DASHAMA WHOLESALERS
+                        <div className="text-center ">
+                            <p className=" font-bold text-xl font-extrabold tracking-tight uppercase font-sans">
+                                {bizName}
                             </p>
-                            <p className="font-semibold text-xs">P.O.BOX: 207, MARAGOLI-KENYA.</p>
-                            <p className="font-semibold text-xs">TEL: 0723-679389</p>
-                            <p className="font-semibold text-xs">VAT #: A002691181T | PIN  #: A002691181T</p>
+                            <p className="font-semibold text-sm">Email : {bizEmail}</p>
+                            <p className="font-semibold text-md">TEL : {bizPhone} </p>
+                            {/**
+                        *  <p className="font-semibold text-xs">VAT #: A002691181T | PIN  #: A002691181T</p>
+                        */}
+
                         </div>
 
-                        {/* Paybill Section with background */}
-                        <div className="print-bg bg-black text-white text-4xl py-1 text-center font-bold">
-                            PAYBILL: 157424
-                        </div>
+                        {/* Paybill Section with background 
+                      <div className="print-bg bg-black text-white text-4xl py-1 text-center font-bold">
+                       PAYBILL: 157424
+                     </div>
+                     */}
+
 
                         <div className="border-t border-dotted border-black/20 mt-1"></div>
 
                         {/* Cash Sale Header */}
 
-                        <div className="text-center font-bold text-2xl mb-2">CASH SALE</div>
+                        <div className="text-center font-bold text-lg mb-2">CASH SALE</div>
                         <div className="border-t border-dotted border-black/20"></div>
                         <div className="flex justify-between mb-2 font-bold">
                             <div>
-                                <p className="text-sm  ">Till No: {selectedTill}</p>
+                                {/**<p className="text-sm  ">Till No: {selectedTill}</p>
+                          * 
+                          *   <p className="text-sm ">PIN:</p>
+                          */}
                                 <p className="text-sm ">M/S: {selectedCashier}</p>
-                                <p className="text-sm ">PIN:</p>
+
                             </div>
                             <div>
-                                <p className="text-sm">Cash Sale #: MRCS644162</p>
+                                <p className="text-sm">Cash Sale #: {receiptNumber}</p>
                             </div>
 
                         </div>
-                        <div className="border-t border-dotted border-black/20"></div>
 
-                        <div className="flex justify-between mb-1">
+
+                        <div className="flex justify-between mb-2">
                             <p className="text-sm">Date: {selectedDate}</p>
-                            <p className="text-sm ">Time:<span className="text-xs mx-3"> {selectedTime}</span></p>
+                            <p className="text-sm ">Time:<span className="text-sm mx-2"> {selectedTime}</span></p>
                         </div>
                         <div className="border-t border-dotted border-black/20"></div>
                         <div >
@@ -610,7 +650,9 @@ const Ticket = () => {
                                 ))}
                             </div>
 
+
                             <div className="border-t border-dotted border-black/20"></div>
+
 
                             <div className=" my-2" />
                             <div className="flex justify-between font-bold text-lg">
@@ -675,7 +717,7 @@ const Ticket = () => {
                             <p className="font-semibold">PRICES INCLUSIVE OF VAT WHERE APPLICABLE</p>
                             <div className="border-t border-dotted border-black/20"></div>
                             <div className="border-t border-dotted border-black/20"></div>
-                            <p className="font-bold">YOU WERE SERVED BY : TILL {selectedTill}</p>
+                            <p className="font-bold">YOU WERE SERVED BY : {selectedCashier}</p>
                             <div className="border-t border-dotted border-black/20"></div>
                             <div className="border-t border-dotted border-black/20"></div>
                             <div className="text-xm text-center font-bold">
@@ -719,14 +761,14 @@ const Ticket = () => {
                         <div className=" no-print flex flex-row justify-evenly mt-4">
                             <button
                                 className={`text-white px-4 py-2 rounded 
-            ${theme === "Dark" ? "bg-green-800 hover:bg-green-600" : "bg-green-600 hover:bg-green-800"}`}
+                     ${theme === "Dark" ? "bg-green-800 hover:bg-green-600" : "bg-green-600 hover:bg-green-800"}`}
                                 onClick={() => window.print()}
                             >
                                 Print
                             </button>
                             <button
                                 className={`text-white px-4 py-2 rounded 
-            ${theme === "Dark" ? "bg-red-800 hover:bg-red-600" : "bg-red-600 hover:bg-red-800"}`}
+                     ${theme === "Dark" ? "bg-red-800 hover:bg-red-600" : "bg-red-600 hover:bg-red-800"}`}
                                 onClick={receiptModalFun}
                             >
                                 Cancel
@@ -735,6 +777,7 @@ const Ticket = () => {
                     </div>
                 </div>
             )}
+
 
 
 
