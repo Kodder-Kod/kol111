@@ -219,7 +219,7 @@ const LogIn = () => {
                                 ? "text-white "
                                 : "text-gray-600 "
                             }`}
-                    >Join us today . <a href="/allpages/user/register" className="text-blue-500 hover:underline">Create your account</a></p>
+                    >Join us today . <a href="/user/register" className="text-blue-500 hover:underline">Create your account</a></p>
                     <button onClick={handleForgotPassword} className="text-blue-500 hover:underline text-sm ml-auto mt-6">
                         Forgot Password?
                     </button>

@@ -5,14 +5,14 @@ import { getAnalytics } from "firebase/analytics";
 
 
 const firebaseConfig = {
-  apiKey: "AIzaSyChsD96fctYhvBVmGIj7i6IiVghyv1Egto",
-  authDomain: "chisend-web.firebaseapp.com",
-  databaseURL: "https://chisend-web-default-rtdb.firebaseio.com",
-  projectId: "chisend-web",
-  storageBucket: "chisend-web.firebasestorage.app",
-  messagingSenderId: "130545699425",
-  appId: "1:130545699425:web:4e27a6989d025618877820",
-  measurementId: "G-6WDRRV9P6R"
+  apiKey: "AIzaSyClyvXkGtTFdvvVUV6KXj5hOIf85MPInhU",
+  authDomain: "chisend-web2-920fd.firebaseapp.com",
+  databaseURL: "https://chisend-web2-920fd-default-rtdb.firebaseio.com",
+  projectId: "chisend-web2-920fd",
+  storageBucket: "chisend-web2-920fd.firebasestorage.app",
+  messagingSenderId: "402742958970",
+  appId: "1:402742958970:web:d655aa96d9f0cac72214c3",
+  measurementId: "G-3BK7HCXGFZ"
 };
 
 
