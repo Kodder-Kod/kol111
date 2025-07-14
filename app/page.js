@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Header from "./componets/header/page"; // Correct import
-import LogIn from "./user/login/page";
+import LogIn from "./allpages/user/login/page";
 import { onAuthStateChanged, getAuth } from 'firebase/auth';
 
 export default function Home() {

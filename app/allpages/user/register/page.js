@@ -297,7 +297,7 @@ const Register = () => {
                 ? "text-white "
                 : "text-gray-600 "
               }`}
-            >Already have an account ? <Link href="/" className="text-blue-500 hover:underline">Log In</Link></p>
+            >Already have an account ? <Link href="/allpages/user/login" className="text-blue-500 hover:underline">Log In</Link></p>
           </div>
         </div>
       </div>

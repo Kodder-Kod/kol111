@@ -12,12 +12,12 @@ import { useUserSupplyItems, useUserSupplyItemsData, useUserSupplyItemsTotal } f
 import { useUserCart, useUserCartData, useUserCartTotal } from "@/app/componets/zustand/cart";
 import { useUserTicket, useUserTicketData, useUserTicketTotal } from "@/app/componets/zustand/ticket";
 import { useUserID, useUserName } from "../zustand/profile";
-import Dashboard from "@/app/dashboard/page";
-import Inventory from "@/app/inventory/page";
-import Ticket from "@/app/ticket/page";
-import Reports from "@/app/report/page";
-import Suppliers from "@/app/supply/page";
-import Settings from "@/app/settings/page";
+import Dashboard from "@/app/allpages/dashboard/page";
+import Inventory from "@/app/allpages/inventory/page";
+import Ticket from "@/app/allpages/ticket/page";
+import Reports from "@/app/allpages/report/page";
+import Suppliers from "@/app/allpages/supply/page";
+import Settings from "@/app/allpages/settings/page";
 import { FaTachometerAlt, FaBoxOpen, FaTicketAlt, FaChartLine, FaTruck, FaCog } from 'react-icons/fa';
 import { useUserTheme } from "../zustand/theme";
 import {
