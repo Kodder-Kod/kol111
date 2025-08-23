@@ -65,14 +65,14 @@ const Register = () => {
             try {    // Send email verification
               await sendEmailVerification(user, {
                 handleCodeInApp: true,
-                url: "https://chisend-web2-920fd.firebaseapp.com",
+                url: "https://chisend-pos008.firebaseapp.com",
               });
               console.log("send verification imetii ")
 
             }
             catch {
 
-              console.log("haiku work ")
+              console.log("haiku send verification  ")
             }
 
             // Save user details to the database
@@ -113,7 +113,7 @@ const Register = () => {
             }
 
             const route = router.push('/');
-            console.log('did not create ')
+           
             // Reset form fields
             setAdminName('');
             setAdminEmail('');
