@@ -839,7 +839,7 @@ const Dashboard = () => {
       `}
           >
             <div className="text-center text-2xl font-bold">
-              <p className="text-lg font-extrabold tracking-tight uppercase font-sans">
+              <p className="text-xl font-extrabold tracking-tight uppercase font-sans">
                 {bizName}
               </p>
               <p className="font-semibold text-xs">Email : {bizEmail}</p>
@@ -861,7 +861,7 @@ const Dashboard = () => {
 
             {/* Cash Sale Header */}
 
-            <div className="text-center font-bold text-2xl mb-2">CASH SALE</div>
+            <div className="text-center font-bold text-lg mb-2">CASH SALE</div>
             <div className="border-t border-dotted border-black/20"></div>
             <div className="flex justify-between mb-2 font-bold">
               <div>
@@ -987,7 +987,7 @@ const Dashboard = () => {
               <p className="font-semibold">PRICES INCLUSIVE OF VAT WHERE APPLICABLE</p>
               <div className="border-t border-dotted border-black/20"></div>
               <div className="border-t border-dotted border-black/20"></div>
-              <p className="font-bold">YOU WERE SERVED BY : TILL {selectEmployee}</p>
+              <p className="font-bold">YOU WERE SERVED BY : {selectEmployee}</p>
               <div className="border-t border-dotted border-black/20"></div>
               <div className="border-t border-dotted border-black/20"></div>
               <div className="text-xm text-center font-bold">
