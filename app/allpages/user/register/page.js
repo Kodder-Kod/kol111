@@ -47,7 +47,7 @@ const Register = () => {
       try {
         await sendEmailVerification(user, {
           handleCodeInApp: true,
-          url: "https://chisend-pos008.firebaseapp.com",
+          url: "https://chisendwebpos001.firebaseapp.com",
         });
       } catch (err) {
         console.log("Verification email error:", err);
@@ -131,7 +131,7 @@ const Register = () => {
             <input
               type="text"
               placeholder="Enter Business Name"
-              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 border-2  border-black"
+              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
               style={{ color: "#000000" }}
               value={adminName}
               onChange={(e) => setAdminName(e.target.value)}
@@ -144,7 +144,7 @@ const Register = () => {
             <input
               type="text"
               placeholder="Phone"
-              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 border-2  border-black" 
+              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black" 
               style={{ color: "#000000" }}
               value={adminPhone}
               onChange={(e) => setAdminPhone(e.target.value)}
@@ -158,7 +158,7 @@ const Register = () => {
             <input
               type="email"
               placeholder="Email"
-              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 border-2  border-black"
+              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
               style={{ color: "#000000" }}
               value={adminEmail}
               onChange={(e) => setAdminEmail(e.target.value)}
@@ -172,7 +172,7 @@ const Register = () => {
             <input
               type="password"
               placeholder="Password"
-              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 border-2  border-black"
+              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
               style={{ color: "#000000" }}
               value={adminPassword}
               onChange={(e) => setAdminPassword(e.target.value)}
@@ -186,7 +186,7 @@ const Register = () => {
             <input
               type="password"
               placeholder="Confirm Password"
-              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 border-2  border-black"
+              className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2  border-black"
               style={{ color: "#000000" }}
               value={confirmpass}
               onChange={(e) => setConfirmpass(e.target.value)}

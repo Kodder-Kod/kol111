@@ -4,15 +4,16 @@ import { getAuth } from "firebase/auth";
 import { getAnalytics } from "firebase/analytics";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBvE9xjV5_OfVcy2BxzVhUd4QBB3oxdvzo",
-  authDomain: "chisendwebpos.firebaseapp.com",
-  databaseURL: "https://chisendwebpos-default-rtdb.firebaseio.com",
-  projectId: "chisendwebpos",
-  storageBucket: "chisendwebpos.firebasestorage.app",
-  messagingSenderId: "687559562262",
-  appId: "1:687559562262:web:0c89a55726985b8ef89137",
-  measurementId: "G-KR2P8JKVVP"
+  apiKey: "AIzaSyDlKKhQ12ed7H_c5Woze7UCugioUjbX6nk",
+  authDomain: "chisendd.firebaseapp.com",
+  databaseURL: "https://chisendd-default-rtdb.firebaseio.com",
+  projectId: "chisendd",
+  storageBucket: "chisendd.firebasestorage.app",
+  messagingSenderId: "185163765220",
+  appId: "1:185163765220:web:94b64a5978de00545ba3f1",
+  measurementId: "G-S86RHLB4F5"
 };
+
 
 const app = initializeApp(firebaseConfig);
 

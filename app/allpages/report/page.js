@@ -712,7 +712,7 @@ const Reports = () => {
                                     type="date"
                                     value={selectedDate}
                                     onChange={(e) => setSelectedDate(e.target.value)}
-                                    className="w-full px-4 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                                    className="w-full px-4 py-2 border rounded focus:ring-2   focus:outline-none text-black"
                                 />
                             </div>
                         )}
@@ -729,7 +729,7 @@ const Reports = () => {
                                     type="week"
                                     value={selectedWeek}
                                     onChange={(e) => setSelectedWeek(e.target.value)}
-                                    className="w-full px-4 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                                    className="w-full px-4 py-2 border rounded focus:ring-2   focus:outline-none text-black"
                                 />
                             </div>
                         )}
@@ -746,7 +746,7 @@ const Reports = () => {
                                     type="month"
                                     value={selectedMonth}
                                     onChange={(e) => setSelectedMonth(e.target.value)}
-                                    className="w-full px-4 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                                    className="w-full px-4 py-2 border rounded focus:ring-2   focus:outline-none text-black"
                                 />
                             </div>
                         )}
@@ -762,7 +762,7 @@ const Reports = () => {
                                 <select
                                     value={selectedYear}
                                     onChange={(e) => setSelectedYear(e.target.value)}
-                                    className="w-full px-4 py-2 border rounded focus:ring-2 focus:ring-blue-500 focus:outline-none text-black"
+                                    className="w-full px-4 py-2 border rounded focus:ring-2   focus:outline-none text-black"
                                 >
                                     {Array.from({ length: 20 }, (_, i) => new Date().getFullYear() - i).map((year) => (
                                         <option key={year} value={year}>

@@ -116,7 +116,7 @@ const LogIn = () => {
                         <input
                             type="email"
                             placeholder="Email"
-                            className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 border-2 border-black"
+                            className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2 border-black"
                             style={{ color: "#000000" }}
                             value={name}
                             onChange={(e) => setName(e.target.value)}
@@ -130,7 +130,7 @@ const LogIn = () => {
                         <input
                             type="password"
                             placeholder="Password"
-                            className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300 border-2 border-black "
+                            className="w-full p-4 pl-14 rounded-xl shadow-inner focus:outline-none focus:ring-2   transition duration-300 border-2 border-black "
                             style={{ color: "#000000" }}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
@@ -178,7 +178,7 @@ const LogIn = () => {
                         <input
                             type="email"
                             placeholder="Email"
-                            className="w-full p-4 border border-gray-300 rounded-xl mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full p-4 border border-gray-300 rounded-xl mb-4 focus:outline-none focus:ring-2  "
                             value={forgotemail}
                             style={{ color: "#000000" }}
                             onChange={(e) => setForgetemail(e.target.value)}
