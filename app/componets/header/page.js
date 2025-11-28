@@ -31,7 +31,7 @@ import {
 const pages = [
     { name: 'Dashboard', icon: <FaTachometerAlt /> },
     { name: 'Inventory', icon: <FaBoxOpen /> },
-    { name: 'Tickets', icon: <FaTicketAlt /> },
+    { name: 'Receipts', icon: <FaTicketAlt /> },
     { name: 'Reports', icon: <FaChartLine /> },
     { name: 'Suppliers', icon: <FaTruck /> },
     { name: 'Settings', icon: <FaCog /> },
@@ -61,7 +61,7 @@ const Header = () => {
                 return <Dashboard />;
             case 'Inventory':
                 return <Inventory />;
-            case 'Tickets':
+            case 'Receipts':
                 return <Ticket />;
             case 'Reports':
                 return <Reports />;

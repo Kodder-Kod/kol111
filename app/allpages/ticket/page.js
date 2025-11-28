@@ -86,25 +86,25 @@ const Ticket = () => {
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedTime, setSelectedTime] = useState("");
 
-   const handleTicketClick = (cartItems, cashier, cashSale, date) => {
-    setCart(cartItems);
-    setSelectedCashier(cashier);
-    setReceiptNumber(cashSale);
+    const handleTicketClick = (cartItems, cashier, cashSale, date) => {
+        setCart(cartItems);
+        setSelectedCashier(cashier);
+        setReceiptNumber(cashSale);
 
-    const jsDate = new Date(date); // Convert timestamp to JS Date
+        const jsDate = new Date(date); // Convert timestamp to JS Date
 
-    // Extract date: dd/mm/yyyy
-    const day = String(jsDate.getDate()).padStart(2, "0");
-    const month = String(jsDate.getMonth() + 1).padStart(2, "0"); // Months are zero-based
-    const year = jsDate.getFullYear();
-    const dateOnly = `${day}/${month}/${year}`;
+        // Extract date: dd/mm/yyyy
+        const day = String(jsDate.getDate()).padStart(2, "0");
+        const month = String(jsDate.getMonth() + 1).padStart(2, "0"); // Months are zero-based
+        const year = jsDate.getFullYear();
+        const dateOnly = `${day}/${month}/${year}`;
 
-    // Extract time: hh:mm:ss
-    const timeOnly = jsDate.toTimeString().split(" ")[0];
+        // Extract time: hh:mm:ss
+        const timeOnly = jsDate.toTimeString().split(" ")[0];
 
-    setSelectedDate(dateOnly); // dd/mm/yyyy
-    setSelectedTime(timeOnly); // hh:mm:ss
-};
+        setSelectedDate(dateOnly); // dd/mm/yyyy
+        setSelectedTime(timeOnly); // hh:mm:ss
+    };
 
 
 
@@ -363,36 +363,42 @@ const Ticket = () => {
                         {/* Ticket names */}
                         <div className="grid grid-cols-1 gap-3 px-1 pt-2 overflow-y-auto"
                         >
-                            {filteredTickets && filteredTickets.map((ticket, index) => (
-                                <button
-                                    key={index}
-                                    style={{ borderRadius: 5 }}
+                            {filteredTickets && [...filteredTickets]
+                                .sort((a, b) => b.Date - a.Date)   // newest first
+                                .map((ticket, index) => (
 
-                                    onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.CashSale,ticket.Date)}
-                                    className={`w-400 flex flex-row justify-between text-center p-2 rounded 
+                                    <button
+                                        key={index}
+                                        style={{ borderRadius: 5 }}
+
+                                        onClick={() => handleTicketClick(ticket.Cart, ticket.EmployeeID, ticket.CashSale, ticket.Date)}
+                                        className={`w-400 flex flex-row justify-between text-center p-2 rounded 
                                 ${theme === "Dark"
-                                            ? "  border border-blue-800  "
-                                            : "bg-white hover:bg-blue-200 "
-                                        }`}
-                                >
-                                    <p className=" text-sm">{ticket.CashSale}</p>
+                                                ? "  border border-blue-800  "
+                                                : "bg-white hover:bg-blue-200 "
+                                            }`}
+                                    >
+                                        <p className="text-sm">
+                                        MRSC{ticket.CashSale} ~ {new Date(ticket.Date).toLocaleString("en-GB")}
+                                        </p>
 
-                                    <div className="flex flex-row justify-around ">
-                                        <a
-                                            className={`py-1 px-3 mx-2 rounded
+
+                                        <div className="flex flex-row justify-around ">
+                                            <a
+                                                className={`py-1 px-3 mx-2 rounded
                                             ${theme === "Dark"
-                                                    ? "text-white  bg-blue-800  hover:bg-blue-600   "
-                                                    : "bg-blue-600 text-white   hover:bg-blue-800"
-                                                }`}
-                                            onClick={() => setReceiptModal(true)}
-                                        >
-                                            Receipt
-                                        </a>
+                                                        ? "text-white  bg-blue-800  hover:bg-blue-600   "
+                                                        : "bg-blue-600 text-white   hover:bg-blue-800"
+                                                    }`}
+                                                onClick={() => setReceiptModal(true)}
+                                            >
+                                                Receipt
+                                            </a>
 
-                                    </div>
+                                        </div>
 
-                                </button>
-                            ))}
+                                    </button>
+                                ))}
 
                             {!filteredTickets &&
                                 <div>

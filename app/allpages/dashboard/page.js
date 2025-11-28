@@ -45,23 +45,40 @@ const Dashboard = () => {
 
 
 
+  const [searchTerm, setSearchTerm] = useState("");
+
+
+
   const selectCat = (catname) => {
-    if (catname == selectedCategory) {
-      setSelectedCategory(null)
-
-    }
-    else {
-      setSelectedCategory(catname)
+    if (catname === selectedCategory) {
+      setSelectedCategory(null);
+    } else {
+      setSelectedCategory(catname);
     }
 
+    // Clear search when selecting category
+    setSearchTerm("");
+  };
+
+
+  let filteredItems = items || [];
+
+  // Search overrides category completely
+  if (searchTerm.trim() !== "") {
+
+    const q = searchTerm.toLowerCase();
+
+    filteredItems = (items || []).filter((item) =>
+      (item.Name || "").toLowerCase().includes(q)
+    );
+
+  } else if (selectedCategory) {
+
+    filteredItems = filteredItems.filter(
+      (item) => item.Category === selectedCategory
+    );
   }
 
-  // Filter items based on selected category
-  const filteredItems = selectedCategory
-    ? items.filter((item) => {
-      return item.Category === selectedCategory
-    })
-    : items;
 
   ///// Modals
   const [ticketModal, setTicketModal] = useState(false)
@@ -531,7 +548,23 @@ const Dashboard = () => {
           <section className="w-full md:w-2/4 p-4 rounded-lg">
 
 
-            <h3 className="text-lg font-bold mb-4 ">Items</h3>
+            {/* Title + Search */}
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold">Items</h3>
+
+              <input
+                type="text"
+                placeholder="Search items..."
+                className={`p-2 rounded-xl text-sm border outline-none 
+      ${theme === "Dark"
+                    ? "bg-[#1e3a8a] text-white border-blue-700 placeholder-gray-300"
+                    : "bg-white text-black border-gray-300 placeholder-gray-500"
+                  }`}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+
 
             {filteredItems &&
 
