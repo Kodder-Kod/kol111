@@ -379,7 +379,7 @@ const Ticket = () => {
                                             }`}
                                     >
                                         <p className="text-sm">
-                                        MRSC{ticket.CashSale} ~ {new Date(ticket.Date).toLocaleString("en-GB")}
+                                        {ticket.CashSale} ~ {new Date(ticket.Date).toLocaleString("en-GB")}
                                         </p>
 
 
